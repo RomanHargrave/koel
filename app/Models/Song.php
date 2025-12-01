@@ -210,12 +210,12 @@ class Song extends Model implements AuditableContract, Favoriteable, Embeddable
                             return SftpMetadata::make($matches[1]);
 
                         case SongStorageType::S3:
-                            preg_match('/^s3:\\/\\/(.*)\\/(.*)/', $this->path, $matches);
-                            return S3CompatibleMetadata::make($matches[1], $matches[2]);
+			    $parts = explode("/", explode("s3://", $this->path, 2)[1], 2);
+                            return S3CompatibleMetadata::make($parts[0], $parts[1]);
 
                         case SongStorageType::S3_LAMBDA:
-                            preg_match('/^s3:\\/\\/(.*)\\/(.*)/', $this->path, $matches);
-                            return S3LambdaMetadata::make($matches[1], $matches[2]);
+			    $parts = explode("/", explode("s3://", $this->path, 2)[1], 2);
+                            return S3CompatibleMetadata::make($parts[0], $parts[1]);
 
                         case SongStorageType::DROPBOX:
                             preg_match('/^dropbox:\\/\\/(.*)/', $this->path, $matches);
